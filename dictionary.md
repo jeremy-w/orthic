@@ -2,7 +2,7 @@
 layout: page
 title: "Orthic Dictionary"
 toc: true
-toc_hmax: 6
+toc_hmax: 2
 ---
 <style>.content li p:not(:last-child) { margin-bottom: initial }</style>
 
@@ -10,7 +10,7 @@ toc_hmax: 6
 
 Entries include an encoding into ASCII of the Orthic text.
 Plain longhand works well enough for the full style. But with raising, lowering, and the com dot, it is convenient to have some additional conventions to enable a more faithful rendition of the more abbreviated styles.
-Hopefully this enables searching by Orthic, rather than just by longhand.
+This enables searching by Orthic, rather than just by longhand.
 
 Signs:
 
@@ -60,6 +60,14 @@ This lets you directly link to an entry from anywhere on the Internet.
 ## Dictionary
 
 {% include search-dictionary.html %}
+
+<details markdown="1">
+<summary>Jump to letter:</summary>
+{% assign anchors = "-abcdefghijklmnopqrstuvwxyz" | split: "" -%}
+{% for anchor in anchors -%}
+- [{{ anchor | upcase }}](#{{ anchor }})
+{% endfor %}
+</details>
 
 {% assign headword = '' %}
 {% assign entries = site.data.dictionary | sort_natural: "plaintext" %}
