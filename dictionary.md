@@ -42,6 +42,18 @@ p img.tall, li img.tall, td img.tall {
 .content > h3 + ul > li + li {
     margin-top: 2em
 }
+.is-unstyled {
+    list-style: none !important;
+    margin-left: 0 !important;
+    display: flex;
+    flex-wrap: wrap;
+}
+.is-touch-target {
+  display: grid;
+  place-items: center;
+  min-width: 44px;
+  min-height: 44px;
+}
 </style>
 
 ## Example Entry
@@ -63,13 +75,12 @@ This lets you directly link to an entry from anywhere on the Internet.
 
 {% include search-dictionary.html %}
 
-<details markdown="1">
-<summary>Jump to letter:</summary>
 {% assign anchors = "-abcdefghijklmnopqrstuvwxyz" | split: "" -%}
+<ul id="jumplist" role="list" class="is-unstyled">
 {% for anchor in anchors -%}
-- [{{ anchor | upcase }}](#{{ anchor }})
+<li><a class="is-touch-target" href="#{{ anchor }}">{{ anchor | upcase }}</a></li>
 {% endfor %}
-</details>
+</ul>
 
 {% assign headword = '' %}
 {% assign entries = site.data.dictionary | sort_natural: "plaintext" %}
