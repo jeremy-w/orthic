@@ -1,0 +1,48 @@
+---
+layout: page
+---
+{% assign series = site.data.reading_series[page.series] %}
+{% assign readings = site.readings | where: "series", page.series | sort: "number" %}
+{% assign previous_reading = nil %}
+{% assign next_reading = nil %}
+{% for reading in readings %}
+  {% if reading.url == page.url %}
+    {% unless forloop.first %}
+      {% assign previous_index = forloop.index0 | minus: 1 %}
+      {% assign previous_reading = readings[previous_index] %}
+    {% endunless %}
+    {% unless forloop.last %}
+      {% assign next_reading = readings[forloop.index] %}
+    {% endunless %}
+    {% break %}
+  {% endif %}
+{% endfor %}
+
+<p>
+  <a href="{{ '/reading' | relative_url }}">Reading Material</a> /
+  <a href="{{ series.index_url | relative_url }}">{{ series.title | escape }}</a>
+</p>
+<p>{{ page.number }} · {{ page.style | escape }}</p>
+
+<figure>
+  <img src="{{ page.image | relative_url }}" alt="{{ page.title | escape }}, handwritten in Orthic. The original text follows under Key.">
+</figure>
+
+<details>
+  <summary>Key</summary>
+  {{ content }}
+</details>
+
+{% include reading-attribution.html series=series %}
+
+<nav aria-label="Reading navigation">
+  <ul>
+    {% if previous_reading %}
+    <li><a rel="prev" href="{{ previous_reading.url | relative_url }}">Previous: {{ previous_reading.number }}. {{ previous_reading.title | escape }}</a></li>
+    {% endif %}
+    <li><a href="{{ series.index_url | relative_url }}">All tales</a></li>
+    {% if next_reading %}
+    <li><a rel="next" href="{{ next_reading.url | relative_url }}">Next: {{ next_reading.number }}. {{ next_reading.title | escape }}</a></li>
+    {% endif %}
+  </ul>
+</nav>
