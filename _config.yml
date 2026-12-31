@@ -43,6 +43,20 @@ plugins:
   - jekyll-paginate
   - jekyll-seo-tag
 
+collections:
+  readings:
+    output: true
+    permalink: /reading/:path/
+
+defaults:
+  - scope:
+      path: ""
+      type: readings
+    values:
+      layout: reading
+      hero_height: is-small
+      description: Read a handwritten Orthic shorthand specimen and check your reading against the original text.
+
 paginate: 5
 paginate_path: "/notes/page-:num"
 

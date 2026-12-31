@@ -1,0 +1,24 @@
+---
+layout: page
+---
+{% assign series = site.data.reading_series[page.series] %}
+{% assign readings = site.readings | where: "series", page.series | sort: "number" %}
+
+<p><a href="{{ '/reading' | relative_url }}">Reading Material</a></p>
+
+{{ content }}
+
+{% include reading-attribution.html series=series %}
+
+{% if readings.size > 0 %}
+<ol>
+  {% for reading in readings %}
+  <li value="{{ reading.number }}">
+    <a href="{{ reading.url | relative_url }}">{{ reading.title | escape }}</a>
+    — {{ reading.style | escape }}
+  </li>
+  {% endfor %}
+</ol>
+{% else %}
+<p>No readings published yet.</p>
+{% endif %}

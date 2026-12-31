@@ -7,6 +7,10 @@ toc_hmax: 6
 ## Reading Material
 One of the best ways to sharpen your Orthic is reading texts written in Orthic.
 
+### Weekly Readings
+
+- [*Tiny Tales of Nasruddin*]({{ '/reading/nasruddin/' | relative_url }}) by Laura Gibbs, written in Orthic by Jeremy W. Sherman. Individual readings are labeled by style.
+
 ### Fully-Written Style
 Texts in the fully-written style are hard to come by.
 Most writing is done in a more abbreviated style.
